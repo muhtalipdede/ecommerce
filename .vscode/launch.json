@@ -1,0 +1,120 @@
+{
+    "version": "0.2.0",
+    "compounds": [
+        {
+            "name": "Run All Services",
+            "configurations": [
+                "ApiGateway",
+                "Identity.API",
+                "Products.API",
+                "Orders.API",
+                "Notifications.API",
+                "Payments.API",
+                "Shipping.API",
+                "Frontend"
+            ]
+        }
+    ],
+    "configurations": [
+        {
+            "name": "ApiGateway",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-api-gateway",
+            "program": "${workspaceFolder}/src/ApiGateway/bin/Debug/net8.0/ApiGateway.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/ApiGateway",
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        },
+        {
+            "name": "Identity.API",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-identity-service",
+            "program": "${workspaceFolder}/src/Services/Identity/Identity.API/bin/Debug/net8.0/Identity.API.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/Services/Identity/Identity.API",
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        },
+        {
+            "name": "Products.API",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-products-service",
+            "program": "${workspaceFolder}/src/Services/Products/Products.API/bin/Debug/net8.0/Products.API.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/Services/Products/Products.API",
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        },
+        {
+            "name": "Orders.API",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-orders-service",
+            "program": "${workspaceFolder}/src/Services/Orders/Orders.API/bin/Debug/net8.0/Orders.API.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/Services/Orders/Orders.API",
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        },
+        {
+            "name": "Notifications.API",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-notifications-service",
+            "program": "${workspaceFolder}/src/Services/Notifications/Notifications.API/bin/Debug/net8.0/Notifications.API.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/Services/Notifications/Notifications.API",
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        },
+        {
+            "name": "Payments.API",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-payments-service",
+            "program": "${workspaceFolder}/src/Services/Payments/Payments.API/bin/Debug/net8.0/Payments.API.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/Services/Payments/Payments.API",
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        },
+        {
+            "name": "Shipping.API",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-shipping-service",
+            "program": "${workspaceFolder}/src/Services/Shipping/Shipping.API/bin/Debug/net8.0/Shipping.API.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/Services/Shipping/Shipping.API",
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        },
+        {
+            "name": "Frontend",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}/src/Frontend/ecommerce-frontend/src",
+            "preLaunchTask": "run-frontend",
+            "sourceMaps": true,
+            "timeout": 30000,
+            "pathMapping": {
+                "/": "${workspaceFolder}/src/Frontend/ecommerce-frontend/src/"
+            },
+            "runtimeArgs": [
+                "--auto-open-devtools-for-tabs"
+            ]
+        }
+    ]
+}
